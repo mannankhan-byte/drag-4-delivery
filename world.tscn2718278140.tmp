@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://dimvmnlak4orc"]
+
+[ext_resource type="PackedScene" uid="uid://dckrkgpgbpd31" path="res://drone.tscn" id="1_f3sb7"]
+
+[node name="Node2D" type="Node2D" unique_id=1496818837]
+
+[node name="drone" parent="." unique_id=308056173 instance=ExtResource("1_f3sb7")]
+position = Vector2(551, 235)
+motion_mode = 0

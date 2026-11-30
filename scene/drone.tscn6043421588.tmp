@@ -1,0 +1,117 @@
+[gd_scene format=3 uid="uid://dckrkgpgbpd31"]
+
+[ext_resource type="Script" uid="uid://dw77uq72qblfs" path="res://script/player.gd" id="1_puw62"]
+[ext_resource type="Texture2D" uid="uid://d0r3ttd28l4tb" path="res://drone/drone_0001.png" id="2_30i2v"]
+[ext_resource type="Texture2D" uid="uid://b5ifhxyim37nc" path="res://drone/drone_fan.png" id="3_ardpj"]
+[ext_resource type="PackedScene" uid="uid://dhgbqxeyn3xil" path="res://scene/crate.tscn" id="4_30i2v"]
+[ext_resource type="Script" uid="uid://cvitsuyn4r3tg" path="res://script/line_2d.gd" id="5_stha5"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2bwtr"]
+atlas = ExtResource("2_30i2v")
+region = Rect2(0, 0, 46, 12)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_1vivr"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2bwtr")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_v5gy4"]
+size = Vector2(32, 8)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_qbdty"]
+size = Vector2(32, 8)
+
+[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_1vivr"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1vivr"]
+size = Vector2(32, 12)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bneum"]
+size = Vector2(32, 12)
+
+[sub_resource type="Curve" id="Curve_1yirn"]
+_data = [Vector2(0.20318723, 0.46280992), 0.0, 0.0, 0, 0]
+point_count = 1
+
+[node name="drone" type="CharacterBody2D" unique_id=308056173 node_paths=PackedStringArray("crate")]
+collision_mask = 9
+script = ExtResource("1_puw62")
+crate = NodePath("Marker2D/crate")
+
+[node name="PinJoint2D" type="DampedSpringJoint2D" parent="." unique_id=2112250350]
+position = Vector2(0, 6)
+node_a = NodePath("..")
+node_b = NodePath("../Marker2D/crate")
+disable_collision = false
+stiffness = 64.0
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=2122484165]
+sprite_frames = SubResource("SpriteFrames_1vivr")
+
+[node name="fan1" type="Area2D" parent="." unique_id=1725779958]
+position = Vector2(22, 0)
+collision_layer = 8
+collision_mask = 8
+
+[node name="Sprite2D" type="Sprite2D" parent="fan1" unique_id=2126497815]
+rotation = 1.5707964
+texture = ExtResource("3_ardpj")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="fan1" unique_id=636184124]
+rotation = 1.5707964
+shape = SubResource("RectangleShape2D_v5gy4")
+
+[node name="fan2" type="Area2D" parent="." unique_id=98691392]
+position = Vector2(-22, 0)
+collision_layer = 8
+collision_mask = 8
+
+[node name="Sprite2D2" type="Sprite2D" parent="fan2" unique_id=1441154341]
+rotation = 1.5707964
+texture = ExtResource("3_ardpj")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="fan2" unique_id=1332330982]
+rotation = 1.5707964
+shape = SubResource("RectangleShape2D_qbdty")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=842400060]
+position = Vector2(0, -31)
+offset = Vector2(0, -10)
+zoom = Vector2(0.6, 0.6)
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1705973411]
+visible = false
+scale = Vector2(76, 31.999998)
+texture = SubResource("PlaceholderTexture2D_1vivr")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=142213221]
+shape = SubResource("RectangleShape2D_1vivr")
+
+[node name="hurtbox" type="Area2D" parent="." unique_id=700847373]
+collision_mask = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="hurtbox" unique_id=1104060319]
+shape = SubResource("RectangleShape2D_bneum")
+debug_color = Color(0.9892064, 0, 0.2985487, 0.41960785)
+
+[node name="Marker2D" type="Marker2D" parent="." unique_id=1257484166]
+position = Vector2(1, 56)
+
+[node name="crate" parent="Marker2D" unique_id=1427693067 instance=ExtResource("4_30i2v")]
+
+[node name="Line2D" type="Line2D" parent="." unique_id=1760690315 node_paths=PackedStringArray("object_b")]
+visible = false
+points = PackedVector2Array(44, 5, 72, 9)
+width = 1.935
+width_curve = SubResource("Curve_1yirn")
+default_color = Color(0.21459827, 0.10759131, 3.6098065e-08, 1)
+script = ExtResource("5_stha5")
+object_b = NodePath("../Marker2D")
+
+[connection signal="body_entered" from="hurtbox" to="." method="_on_area_2d_body_entered"]

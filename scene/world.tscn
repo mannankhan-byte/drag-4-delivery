@@ -1,0 +1,587 @@
+[gd_scene format=3 uid="uid://dimvmnlak4orc"]
+
+[ext_resource type="PackedScene" uid="uid://dckrkgpgbpd31" path="res://scene/drone.tscn" id="1_txmk2"]
+[ext_resource type="Script" uid="uid://c5pcut7vhxsob" path="res://script/killzone.gd" id="2_w4qq1"]
+[ext_resource type="PackedScene" uid="uid://6ral5ympcpyv" path="res://scene/HUD.tscn" id="3_w4qq1"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1vivr"]
+size = Vector2(40, 40)
+
+[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_1vivr"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_8vrlf"]
+size = Vector2(640, 20)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_fj7yv"]
+size = Vector2(246, 20.5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_tlwt5"]
+size = Vector2(32, 568.5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_aqk2v"]
+size = Vector2(1064.5, 36.625)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_036b0"]
+size = Vector2(59.25, 570.15625)
+
+[node name="Node2D" type="Node2D" unique_id=1496818837]
+
+[node name="drone" parent="." unique_id=308056173 instance=ExtResource("1_txmk2")]
+position = Vector2(28, 113)
+
+[node name="killers" type="Node" parent="." unique_id=591757952]
+
+[node name="Area2D" type="Area2D" parent="killers" unique_id=765527398]
+position = Vector2(332, 43)
+script = ExtResource("2_w4qq1")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="killers/Area2D" unique_id=1116365584]
+shape = SubResource("RectangleShape2D_1vivr")
+
+[node name="Sprite2D" type="Sprite2D" parent="killers/Area2D" unique_id=362784921]
+modulate = Color(1, 0, 0, 1)
+scale = Vector2(40, 40)
+texture = SubResource("PlaceholderTexture2D_1vivr")
+
+[node name="Area2D2" type="Area2D" parent="killers" unique_id=1698222509]
+position = Vector2(399, 43)
+script = ExtResource("2_w4qq1")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="killers/Area2D2" unique_id=406586755]
+shape = SubResource("RectangleShape2D_1vivr")
+
+[node name="Sprite2D" type="Sprite2D" parent="killers/Area2D2" unique_id=1894543521]
+modulate = Color(1, 0, 0, 1)
+scale = Vector2(40, 40)
+texture = SubResource("PlaceholderTexture2D_1vivr")
+
+[node name="Area2D3" type="Area2D" parent="killers" unique_id=1408683773]
+position = Vector2(470, 43)
+script = ExtResource("2_w4qq1")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="killers/Area2D3" unique_id=1852574873]
+shape = SubResource("RectangleShape2D_1vivr")
+
+[node name="Sprite2D" type="Sprite2D" parent="killers/Area2D3" unique_id=1316735932]
+modulate = Color(1, 0, 0, 1)
+scale = Vector2(40, 40)
+texture = SubResource("PlaceholderTexture2D_1vivr")
+
+[node name="Area2D4" type="Area2D" parent="killers" unique_id=262830965]
+position = Vector2(543, 43)
+script = ExtResource("2_w4qq1")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="killers/Area2D4" unique_id=722267298]
+shape = SubResource("RectangleShape2D_1vivr")
+
+[node name="Sprite2D" type="Sprite2D" parent="killers/Area2D4" unique_id=1231292072]
+modulate = Color(1, 0, 0, 1)
+scale = Vector2(40, 40)
+texture = SubResource("PlaceholderTexture2D_1vivr")
+
+[node name="Area2D5" type="Area2D" parent="killers" unique_id=2008725089]
+position = Vector2(332, 185)
+script = ExtResource("2_w4qq1")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="killers/Area2D5" unique_id=1230326256]
+shape = SubResource("RectangleShape2D_1vivr")
+
+[node name="Sprite2D" type="Sprite2D" parent="killers/Area2D5" unique_id=385506394]
+modulate = Color(1, 0, 0, 1)
+scale = Vector2(40, 40)
+texture = SubResource("PlaceholderTexture2D_1vivr")
+
+[node name="Area2D6" type="Area2D" parent="killers" unique_id=392615796]
+position = Vector2(399, 185)
+script = ExtResource("2_w4qq1")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="killers/Area2D6" unique_id=1945536603]
+shape = SubResource("RectangleShape2D_1vivr")
+
+[node name="Sprite2D" type="Sprite2D" parent="killers/Area2D6" unique_id=851705037]
+modulate = Color(1, 0, 0, 1)
+scale = Vector2(40, 40)
+texture = SubResource("PlaceholderTexture2D_1vivr")
+
+[node name="Area2D7" type="Area2D" parent="killers" unique_id=1553171954]
+position = Vector2(470, 185)
+script = ExtResource("2_w4qq1")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="killers/Area2D7" unique_id=546913447]
+shape = SubResource("RectangleShape2D_1vivr")
+
+[node name="Sprite2D" type="Sprite2D" parent="killers/Area2D7" unique_id=2025903136]
+modulate = Color(1, 0, 0, 1)
+scale = Vector2(40, 40)
+texture = SubResource("PlaceholderTexture2D_1vivr")
+
+[node name="Area2D8" type="Area2D" parent="killers" unique_id=229882686]
+position = Vector2(543, 185)
+script = ExtResource("2_w4qq1")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="killers/Area2D8" unique_id=1270063485]
+shape = SubResource("RectangleShape2D_1vivr")
+
+[node name="Sprite2D" type="Sprite2D" parent="killers/Area2D8" unique_id=542053471]
+modulate = Color(1, 0, 0, 1)
+scale = Vector2(40, 40)
+texture = SubResource("PlaceholderTexture2D_1vivr")
+
+[node name="Area2D9" type="Area2D" parent="killers" unique_id=1591254204]
+position = Vector2(615, 185)
+script = ExtResource("2_w4qq1")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="killers/Area2D9" unique_id=2109002567]
+shape = SubResource("RectangleShape2D_1vivr")
+
+[node name="Sprite2D" type="Sprite2D" parent="killers/Area2D9" unique_id=1575601957]
+modulate = Color(1, 0, 0, 1)
+scale = Vector2(40, 40)
+texture = SubResource("PlaceholderTexture2D_1vivr")
+
+[node name="Area2D10" type="Area2D" parent="killers" unique_id=747302316]
+position = Vector2(682, 185)
+script = ExtResource("2_w4qq1")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="killers/Area2D10" unique_id=344691890]
+shape = SubResource("RectangleShape2D_1vivr")
+
+[node name="Sprite2D" type="Sprite2D" parent="killers/Area2D10" unique_id=1206372482]
+modulate = Color(1, 0, 0, 1)
+scale = Vector2(40, 40)
+texture = SubResource("PlaceholderTexture2D_1vivr")
+
+[node name="Area2D11" type="Area2D" parent="killers" unique_id=301103601]
+position = Vector2(753, 185)
+script = ExtResource("2_w4qq1")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="killers/Area2D11" unique_id=1330630443]
+shape = SubResource("RectangleShape2D_1vivr")
+
+[node name="Sprite2D" type="Sprite2D" parent="killers/Area2D11" unique_id=1967133307]
+modulate = Color(1, 0, 0, 1)
+scale = Vector2(40, 40)
+texture = SubResource("PlaceholderTexture2D_1vivr")
+
+[node name="Area2D12" type="Area2D" parent="killers" unique_id=794852436]
+position = Vector2(826, 185)
+script = ExtResource("2_w4qq1")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="killers/Area2D12" unique_id=1380847169]
+shape = SubResource("RectangleShape2D_1vivr")
+
+[node name="Sprite2D" type="Sprite2D" parent="killers/Area2D12" unique_id=193495611]
+modulate = Color(1, 0, 0, 1)
+scale = Vector2(40, 40)
+texture = SubResource("PlaceholderTexture2D_1vivr")
+
+[node name="Area2D13" type="Area2D" parent="killers" unique_id=1040338808]
+position = Vector2(615, 43)
+script = ExtResource("2_w4qq1")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="killers/Area2D13" unique_id=681482986]
+shape = SubResource("RectangleShape2D_1vivr")
+
+[node name="Sprite2D" type="Sprite2D" parent="killers/Area2D13" unique_id=244097073]
+modulate = Color(1, 0, 0, 1)
+scale = Vector2(40, 40)
+texture = SubResource("PlaceholderTexture2D_1vivr")
+
+[node name="Area2D14" type="Area2D" parent="killers" unique_id=1212026630]
+position = Vector2(682, 43)
+script = ExtResource("2_w4qq1")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="killers/Area2D14" unique_id=1362692505]
+shape = SubResource("RectangleShape2D_1vivr")
+
+[node name="Sprite2D" type="Sprite2D" parent="killers/Area2D14" unique_id=1743964152]
+modulate = Color(1, 0, 0, 1)
+scale = Vector2(40, 40)
+texture = SubResource("PlaceholderTexture2D_1vivr")
+
+[node name="Area2D16" type="Area2D" parent="killers" unique_id=960646646]
+position = Vector2(826, 93)
+script = ExtResource("2_w4qq1")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="killers/Area2D16" unique_id=1789800378]
+shape = SubResource("RectangleShape2D_1vivr")
+
+[node name="Sprite2D" type="Sprite2D" parent="killers/Area2D16" unique_id=342976712]
+modulate = Color(1, 0, 0, 1)
+scale = Vector2(40, 40)
+texture = SubResource("PlaceholderTexture2D_1vivr")
+
+[node name="Area2D17" type="Area2D" parent="killers" unique_id=748618067]
+position = Vector2(826, 25)
+script = ExtResource("2_w4qq1")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="killers/Area2D17" unique_id=831442814]
+shape = SubResource("RectangleShape2D_1vivr")
+
+[node name="Sprite2D" type="Sprite2D" parent="killers/Area2D17" unique_id=1108514765]
+modulate = Color(1, 0, 0, 1)
+scale = Vector2(40, 40)
+texture = SubResource("PlaceholderTexture2D_1vivr")
+
+[node name="Area2D18" type="Area2D" parent="killers" unique_id=393558510]
+position = Vector2(682, -25)
+script = ExtResource("2_w4qq1")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="killers/Area2D18" unique_id=814146206]
+shape = SubResource("RectangleShape2D_1vivr")
+
+[node name="Sprite2D" type="Sprite2D" parent="killers/Area2D18" unique_id=2067580343]
+modulate = Color(1, 0, 0, 1)
+scale = Vector2(40, 40)
+texture = SubResource("PlaceholderTexture2D_1vivr")
+
+[node name="Area2D19" type="Area2D" parent="killers" unique_id=392237810]
+position = Vector2(682, -92)
+script = ExtResource("2_w4qq1")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="killers/Area2D19" unique_id=70993138]
+shape = SubResource("RectangleShape2D_1vivr")
+
+[node name="Sprite2D" type="Sprite2D" parent="killers/Area2D19" unique_id=1682330323]
+modulate = Color(1, 0, 0, 1)
+scale = Vector2(40, 40)
+texture = SubResource("PlaceholderTexture2D_1vivr")
+
+[node name="Area2D20" type="Area2D" parent="killers" unique_id=1871851973]
+position = Vector2(826, -42)
+script = ExtResource("2_w4qq1")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="killers/Area2D20" unique_id=227194402]
+shape = SubResource("RectangleShape2D_1vivr")
+
+[node name="Sprite2D" type="Sprite2D" parent="killers/Area2D20" unique_id=174033340]
+modulate = Color(1, 0, 0, 1)
+scale = Vector2(40, 40)
+texture = SubResource("PlaceholderTexture2D_1vivr")
+
+[node name="Area2D21" type="Area2D" parent="killers" unique_id=1390635723]
+position = Vector2(826, -116)
+script = ExtResource("2_w4qq1")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="killers/Area2D21" unique_id=1176651794]
+shape = SubResource("RectangleShape2D_1vivr")
+
+[node name="Sprite2D" type="Sprite2D" parent="killers/Area2D21" unique_id=2032827057]
+modulate = Color(1, 0, 0, 1)
+scale = Vector2(40, 40)
+texture = SubResource("PlaceholderTexture2D_1vivr")
+
+[node name="Area2D22" type="Area2D" parent="killers" unique_id=845716396]
+position = Vector2(682, -166)
+script = ExtResource("2_w4qq1")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="killers/Area2D22" unique_id=15008413]
+shape = SubResource("RectangleShape2D_1vivr")
+
+[node name="Sprite2D" type="Sprite2D" parent="killers/Area2D22" unique_id=874240273]
+modulate = Color(1, 0, 0, 1)
+scale = Vector2(40, 40)
+texture = SubResource("PlaceholderTexture2D_1vivr")
+
+[node name="Area2D23" type="Area2D" parent="killers" unique_id=300017546]
+position = Vector2(682, -243)
+script = ExtResource("2_w4qq1")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="killers/Area2D23" unique_id=785157678]
+shape = SubResource("RectangleShape2D_1vivr")
+
+[node name="Sprite2D" type="Sprite2D" parent="killers/Area2D23" unique_id=1672788139]
+modulate = Color(1, 0, 0, 1)
+scale = Vector2(40, 40)
+texture = SubResource("PlaceholderTexture2D_1vivr")
+
+[node name="Area2D24" type="Area2D" parent="killers" unique_id=407271908]
+position = Vector2(826, -193)
+script = ExtResource("2_w4qq1")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="killers/Area2D24" unique_id=52088460]
+shape = SubResource("RectangleShape2D_1vivr")
+
+[node name="Sprite2D" type="Sprite2D" parent="killers/Area2D24" unique_id=1537874412]
+modulate = Color(1, 0, 0, 1)
+scale = Vector2(40, 40)
+texture = SubResource("PlaceholderTexture2D_1vivr")
+
+[node name="Area2D25" type="Area2D" parent="killers" unique_id=460292428]
+position = Vector2(682, -306)
+script = ExtResource("2_w4qq1")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="killers/Area2D25" unique_id=1308081014]
+shape = SubResource("RectangleShape2D_1vivr")
+
+[node name="Sprite2D" type="Sprite2D" parent="killers/Area2D25" unique_id=1081561329]
+modulate = Color(1, 0, 0, 1)
+scale = Vector2(40, 40)
+texture = SubResource("PlaceholderTexture2D_1vivr")
+
+[node name="Area2D28" type="Area2D" parent="killers" unique_id=1139372806]
+position = Vector2(733, -298)
+script = ExtResource("2_w4qq1")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="killers/Area2D28" unique_id=1830811422]
+shape = SubResource("RectangleShape2D_1vivr")
+
+[node name="Sprite2D" type="Sprite2D" parent="killers/Area2D28" unique_id=740027017]
+modulate = Color(1, 0, 0, 1)
+scale = Vector2(40, 40)
+texture = SubResource("PlaceholderTexture2D_1vivr")
+
+[node name="Area2D29" type="Area2D" parent="killers" unique_id=1113237369]
+position = Vector2(806, -298)
+script = ExtResource("2_w4qq1")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="killers/Area2D29" unique_id=695792564]
+shape = SubResource("RectangleShape2D_1vivr")
+
+[node name="Sprite2D" type="Sprite2D" parent="killers/Area2D29" unique_id=460375836]
+modulate = Color(1, 0, 0, 1)
+scale = Vector2(40, 40)
+texture = SubResource("PlaceholderTexture2D_1vivr")
+
+[node name="Area2D30" type="Area2D" parent="killers" unique_id=605612662]
+position = Vector2(881, -298)
+script = ExtResource("2_w4qq1")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="killers/Area2D30" unique_id=525259989]
+shape = SubResource("RectangleShape2D_1vivr")
+
+[node name="Sprite2D" type="Sprite2D" parent="killers/Area2D30" unique_id=1203729448]
+modulate = Color(1, 0, 0, 1)
+scale = Vector2(40, 40)
+texture = SubResource("PlaceholderTexture2D_1vivr")
+
+[node name="Area2D31" type="Area2D" parent="killers" unique_id=1860997641]
+position = Vector2(963, -298)
+script = ExtResource("2_w4qq1")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="killers/Area2D31" unique_id=69230246]
+shape = SubResource("RectangleShape2D_1vivr")
+
+[node name="Sprite2D" type="Sprite2D" parent="killers/Area2D31" unique_id=1693065137]
+modulate = Color(1, 0, 0, 1)
+scale = Vector2(40, 40)
+texture = SubResource("PlaceholderTexture2D_1vivr")
+
+[node name="Area2D32" type="Area2D" parent="killers" unique_id=2087072130]
+position = Vector2(1037, -298)
+script = ExtResource("2_w4qq1")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="killers/Area2D32" unique_id=401698777]
+shape = SubResource("RectangleShape2D_1vivr")
+
+[node name="Sprite2D" type="Sprite2D" parent="killers/Area2D32" unique_id=625682425]
+modulate = Color(1, 0, 0, 1)
+scale = Vector2(40, 40)
+texture = SubResource("PlaceholderTexture2D_1vivr")
+
+[node name="Area2D33" type="Area2D" parent="killers" unique_id=1032954093]
+position = Vector2(1108, -298)
+script = ExtResource("2_w4qq1")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="killers/Area2D33" unique_id=1795431130]
+shape = SubResource("RectangleShape2D_1vivr")
+
+[node name="Sprite2D" type="Sprite2D" parent="killers/Area2D33" unique_id=446813674]
+modulate = Color(1, 0, 0, 1)
+scale = Vector2(40, 40)
+texture = SubResource("PlaceholderTexture2D_1vivr")
+
+[node name="Area2D34" type="Area2D" parent="killers" unique_id=1572063099]
+position = Vector2(881, -193)
+script = ExtResource("2_w4qq1")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="killers/Area2D34" unique_id=765836710]
+shape = SubResource("RectangleShape2D_1vivr")
+
+[node name="Sprite2D" type="Sprite2D" parent="killers/Area2D34" unique_id=1906818894]
+modulate = Color(1, 0, 0, 1)
+scale = Vector2(40, 40)
+texture = SubResource("PlaceholderTexture2D_1vivr")
+
+[node name="Area2D35" type="Area2D" parent="killers" unique_id=1629530108]
+position = Vector2(963, -193)
+script = ExtResource("2_w4qq1")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="killers/Area2D35" unique_id=1246172317]
+shape = SubResource("RectangleShape2D_1vivr")
+
+[node name="Sprite2D" type="Sprite2D" parent="killers/Area2D35" unique_id=1746145056]
+modulate = Color(1, 0, 0, 1)
+scale = Vector2(40, 40)
+texture = SubResource("PlaceholderTexture2D_1vivr")
+
+[node name="Area2D36" type="Area2D" parent="killers" unique_id=1126698362]
+position = Vector2(1037, -193)
+script = ExtResource("2_w4qq1")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="killers/Area2D36" unique_id=497649575]
+shape = SubResource("RectangleShape2D_1vivr")
+
+[node name="Sprite2D" type="Sprite2D" parent="killers/Area2D36" unique_id=310547004]
+modulate = Color(1, 0, 0, 1)
+scale = Vector2(40, 40)
+texture = SubResource("PlaceholderTexture2D_1vivr")
+
+[node name="Area2D37" type="Area2D" parent="killers" unique_id=2051520756]
+position = Vector2(1108, -193)
+script = ExtResource("2_w4qq1")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="killers/Area2D37" unique_id=2092123048]
+shape = SubResource("RectangleShape2D_1vivr")
+
+[node name="Sprite2D" type="Sprite2D" parent="killers/Area2D37" unique_id=546697344]
+modulate = Color(1, 0, 0, 1)
+scale = Vector2(40, 40)
+texture = SubResource("PlaceholderTexture2D_1vivr")
+
+[node name="Area2D38" type="Area2D" parent="killers" unique_id=10110052]
+position = Vector2(1164, -198)
+script = ExtResource("2_w4qq1")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="killers/Area2D38" unique_id=21015966]
+shape = SubResource("RectangleShape2D_1vivr")
+
+[node name="Sprite2D" type="Sprite2D" parent="killers/Area2D38" unique_id=616704539]
+modulate = Color(1, 0, 0, 1)
+scale = Vector2(40, 40)
+texture = SubResource("PlaceholderTexture2D_1vivr")
+
+[node name="Area2D39" type="Area2D" parent="killers" unique_id=521487517]
+position = Vector2(1164, -306)
+script = ExtResource("2_w4qq1")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="killers/Area2D39" unique_id=123436096]
+shape = SubResource("RectangleShape2D_1vivr")
+
+[node name="Sprite2D" type="Sprite2D" parent="killers/Area2D39" unique_id=1911150626]
+modulate = Color(1, 0, 0, 1)
+scale = Vector2(40, 40)
+texture = SubResource("PlaceholderTexture2D_1vivr")
+
+[node name="Area2D40" type="Area2D" parent="killers" unique_id=1713533236]
+position = Vector2(1220, -213)
+script = ExtResource("2_w4qq1")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="killers/Area2D40" unique_id=1721541022]
+shape = SubResource("RectangleShape2D_1vivr")
+
+[node name="Sprite2D" type="Sprite2D" parent="killers/Area2D40" unique_id=1964521859]
+modulate = Color(1, 0, 0, 1)
+scale = Vector2(40, 40)
+texture = SubResource("PlaceholderTexture2D_1vivr")
+
+[node name="Area2D41" type="Area2D" parent="killers" unique_id=432266499]
+position = Vector2(1220, -318)
+script = ExtResource("2_w4qq1")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="killers/Area2D41" unique_id=765980700]
+shape = SubResource("RectangleShape2D_1vivr")
+
+[node name="Sprite2D" type="Sprite2D" parent="killers/Area2D41" unique_id=2036199714]
+modulate = Color(1, 0, 0, 1)
+scale = Vector2(40, 40)
+texture = SubResource("PlaceholderTexture2D_1vivr")
+
+[node name="Area2D42" type="Area2D" parent="killers" unique_id=1291055898]
+position = Vector2(1277, -338)
+script = ExtResource("2_w4qq1")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="killers/Area2D42" unique_id=1274349561]
+shape = SubResource("RectangleShape2D_1vivr")
+
+[node name="Sprite2D" type="Sprite2D" parent="killers/Area2D42" unique_id=1866349581]
+modulate = Color(1, 0, 0, 1)
+scale = Vector2(40, 40)
+texture = SubResource("PlaceholderTexture2D_1vivr")
+
+[node name="Area2D43" type="Area2D" parent="killers" unique_id=360692186]
+position = Vector2(1286, -228)
+script = ExtResource("2_w4qq1")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="killers/Area2D43" unique_id=813207202]
+shape = SubResource("RectangleShape2D_1vivr")
+
+[node name="Sprite2D" type="Sprite2D" parent="killers/Area2D43" unique_id=877883051]
+modulate = Color(1, 0, 0, 1)
+scale = Vector2(40, 40)
+texture = SubResource("PlaceholderTexture2D_1vivr")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1422278609]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=1076902323]
+position = Vector2(91, -136)
+shape = SubResource("RectangleShape2D_8vrlf")
+
+[node name="StaticBody2D2" type="StaticBody2D" parent="." unique_id=1402123176]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D2" unique_id=1789884204]
+position = Vector2(543, -131.75)
+shape = SubResource("RectangleShape2D_fj7yv")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="StaticBody2D2" unique_id=811084977]
+position = Vector2(-241, 140.75)
+shape = SubResource("RectangleShape2D_tlwt5")
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="StaticBody2D2" unique_id=1687523346]
+position = Vector2(311.75, 398)
+shape = SubResource("RectangleShape2D_aqk2v")
+
+[node name="CollisionShape2D4" type="CollisionShape2D" parent="StaticBody2D2" unique_id=1586168271]
+position = Vector2(881, 139.07813)
+shape = SubResource("RectangleShape2D_036b0")
+
+[node name="Label" type="Label" parent="." unique_id=102299693]
+offset_left = 1434.0
+offset_top = -298.0
+offset_right = 1474.0
+offset_bottom = -275.0
+text = "YOU WON!!!!!"
+
+[node name="hud" parent="." unique_id=1862804514 node_paths=PackedStringArray("player") instance=ExtResource("3_w4qq1")]
+player = NodePath("../drone")
+
+[connection signal="body_entered" from="killers/Area2D" to="drone" method="_on_area_2d_body_entered"]
+[connection signal="body_entered" from="killers/Area2D2" to="drone" method="_on_area_2d_body_entered"]
+[connection signal="body_entered" from="killers/Area2D3" to="drone" method="_on_area_2d_body_entered"]
+[connection signal="body_entered" from="killers/Area2D4" to="drone" method="_on_area_2d_body_entered"]
+[connection signal="body_entered" from="killers/Area2D5" to="drone" method="_on_area_2d_body_entered"]
+[connection signal="body_entered" from="killers/Area2D6" to="drone" method="_on_area_2d_body_entered"]
+[connection signal="body_entered" from="killers/Area2D7" to="drone" method="_on_area_2d_body_entered"]
+[connection signal="body_entered" from="killers/Area2D8" to="drone" method="_on_area_2d_body_entered"]
+[connection signal="body_entered" from="killers/Area2D9" to="drone" method="_on_area_2d_body_entered"]
+[connection signal="body_entered" from="killers/Area2D10" to="drone" method="_on_area_2d_body_entered"]
+[connection signal="body_entered" from="killers/Area2D11" to="drone" method="_on_area_2d_body_entered"]
+[connection signal="body_entered" from="killers/Area2D12" to="drone" method="_on_area_2d_body_entered"]
+[connection signal="body_entered" from="killers/Area2D13" to="drone" method="_on_area_2d_body_entered"]
+[connection signal="body_entered" from="killers/Area2D14" to="drone" method="_on_area_2d_body_entered"]
+[connection signal="body_entered" from="killers/Area2D16" to="drone" method="_on_area_2d_body_entered"]
+[connection signal="body_entered" from="killers/Area2D17" to="drone" method="_on_area_2d_body_entered"]
+[connection signal="body_entered" from="killers/Area2D18" to="drone" method="_on_area_2d_body_entered"]
+[connection signal="body_entered" from="killers/Area2D19" to="drone" method="_on_area_2d_body_entered"]
+[connection signal="body_entered" from="killers/Area2D20" to="drone" method="_on_area_2d_body_entered"]
+[connection signal="body_entered" from="killers/Area2D21" to="drone" method="_on_area_2d_body_entered"]
+[connection signal="body_entered" from="killers/Area2D22" to="drone" method="_on_area_2d_body_entered"]
+[connection signal="body_entered" from="killers/Area2D23" to="drone" method="_on_area_2d_body_entered"]
+[connection signal="body_entered" from="killers/Area2D24" to="drone" method="_on_area_2d_body_entered"]
+[connection signal="body_entered" from="killers/Area2D25" to="drone" method="_on_area_2d_body_entered"]
+[connection signal="body_entered" from="killers/Area2D28" to="drone" method="_on_area_2d_body_entered"]
+[connection signal="body_entered" from="killers/Area2D29" to="drone" method="_on_area_2d_body_entered"]
+[connection signal="body_entered" from="killers/Area2D30" to="drone" method="_on_area_2d_body_entered"]
+[connection signal="body_entered" from="killers/Area2D31" to="drone" method="_on_area_2d_body_entered"]
+[connection signal="body_entered" from="killers/Area2D32" to="drone" method="_on_area_2d_body_entered"]
+[connection signal="body_entered" from="killers/Area2D33" to="drone" method="_on_area_2d_body_entered"]
+[connection signal="body_entered" from="killers/Area2D34" to="drone" method="_on_area_2d_body_entered"]
+[connection signal="body_entered" from="killers/Area2D35" to="drone" method="_on_area_2d_body_entered"]
+[connection signal="body_entered" from="killers/Area2D36" to="drone" method="_on_area_2d_body_entered"]
+[connection signal="body_entered" from="killers/Area2D37" to="drone" method="_on_area_2d_body_entered"]
+[connection signal="body_entered" from="killers/Area2D38" to="drone" method="_on_area_2d_body_entered"]
+[connection signal="body_entered" from="killers/Area2D39" to="drone" method="_on_area_2d_body_entered"]
+[connection signal="body_entered" from="killers/Area2D40" to="drone" method="_on_area_2d_body_entered"]
+[connection signal="body_entered" from="killers/Area2D41" to="drone" method="_on_area_2d_body_entered"]
+[connection signal="body_entered" from="killers/Area2D42" to="drone" method="_on_area_2d_body_entered"]
+[connection signal="body_entered" from="killers/Area2D43" to="drone" method="_on_area_2d_body_entered"]
