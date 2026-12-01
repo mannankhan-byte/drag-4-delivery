@@ -8,29 +8,6 @@
 [ext_resource type="PackedScene" uid="uid://dhgbqxeyn3xil" path="res://scene/crate.tscn" id="7_g7y2f"]
 [ext_resource type="Texture2D" uid="uid://qua4avfle8e4" path="res://drone/hook.png" id="7_ng37v"]
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_g7y2f"]
-atlas = ExtResource("2_ng37v")
-region = Rect2(0, 16, 46, 16)
-
-[sub_resource type="SpriteFrames" id="SpriteFrames_1vivr"]
-animations = [{
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_g7y2f")
-}],
-"loop": 1,
-"name": &"default",
-"speed": 5.0
-}]
-
-[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_1vivr"]
-radius = 4.0
-height = 32.0
-
-[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_ng37v"]
-radius = 4.0
-height = 32.0
-
 [sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_1vivr"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_1vivr"]
@@ -172,42 +149,33 @@ radius = 4.0
 [sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_8vrlf"]
 size = Vector2(2, 2)
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_g7y2f"]
+atlas = ExtResource("2_ng37v")
+region = Rect2(0, 16, 46, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_1vivr"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_g7y2f")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_1vivr"]
+radius = 4.0
+height = 32.0
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_ng37v"]
+radius = 4.0
+height = 32.0
+
 [node name="drone" type="CharacterBody2D" unique_id=308056173 node_paths=PackedStringArray("crate")]
 collision_mask = 26
 script = ExtResource("1_puw62")
 crate = NodePath("crate")
-
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=2122484165]
-position = Vector2(0, -4)
-sprite_frames = SubResource("SpriteFrames_1vivr")
-
-[node name="fans" type="Node2D" parent="." unique_id=1577845267]
-
-[node name="fan1" type="CharacterBody2D" parent="fans" unique_id=1527379524]
-position = Vector2(23, -2)
-collision_layer = 8
-collision_mask = 8
-
-[node name="Sprite2D" type="Sprite2D" parent="fans/fan1" unique_id=2126497815]
-texture = ExtResource("3_ng37v")
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="fans/fan1" unique_id=636184124]
-rotation = 1.5707964
-shape = SubResource("CapsuleShape2D_1vivr")
-disabled = true
-
-[node name="fan2" type="CharacterBody2D" parent="fans" unique_id=1186676711]
-position = Vector2(-22, -2)
-collision_layer = 8
-collision_mask = 8
-
-[node name="Sprite2D2" type="Sprite2D" parent="fans/fan2" unique_id=1441154341]
-texture = ExtResource("3_ng37v")
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="fans/fan2" unique_id=1332330982]
-rotation = 1.5707964
-shape = SubResource("CapsuleShape2D_ng37v")
-disabled = true
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=842400060]
 position = Vector2(0, -31)
@@ -382,6 +350,38 @@ position = Vector2(-19, 47)
 
 [node name="lsprite" type="Sprite2D" parent="attachL" unique_id=1253299103]
 texture = SubResource("PlaceholderTexture2D_8vrlf")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=2122484165]
+position = Vector2(0, -4)
+sprite_frames = SubResource("SpriteFrames_1vivr")
+
+[node name="fans" type="Node2D" parent="." unique_id=1577845267]
+
+[node name="fan1" type="CharacterBody2D" parent="fans" unique_id=1527379524]
+position = Vector2(23, -2)
+collision_layer = 8
+collision_mask = 8
+
+[node name="Sprite2D" type="Sprite2D" parent="fans/fan1" unique_id=2126497815]
+rotation = 1.5707964
+texture = ExtResource("3_ng37v")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="fans/fan1" unique_id=636184124]
+shape = SubResource("CapsuleShape2D_1vivr")
+disabled = true
+
+[node name="fan2" type="CharacterBody2D" parent="fans" unique_id=1186676711]
+position = Vector2(-22, -2)
+collision_layer = 8
+collision_mask = 8
+
+[node name="Sprite2D2" type="Sprite2D" parent="fans/fan2" unique_id=1441154341]
+rotation = 1.5707964
+texture = ExtResource("3_ng37v")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="fans/fan2" unique_id=1332330982]
+shape = SubResource("CapsuleShape2D_ng37v")
+disabled = true
 
 [connection signal="body_entered" from="hurtbox" to="." method="_on_area_2d_body_entered"]
 [connection signal="body_entered" from="chains/Hook" to="." method="_on_hook_body_entered"]
