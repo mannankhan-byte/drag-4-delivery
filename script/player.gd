@@ -19,12 +19,16 @@ enum d_states {
 @onready var hooker: PinJoint2D = $hooker
 @onready var rsprite: Sprite2D = $attachR/rsprite
 @onready var lsprite: Sprite2D = $attachL/lsprite
+@onready var h_c: PinJoint2D = $joints/h_c
+@onready var h_c2: PinJoint2D = $joints/h_c2
+@onready var picker: Area2D = $picker
 
 
 var in_range = false
 var target_obj : Node2D
+var held_obj
+var is_facing_right
 var rope_length = 0
-var is_facing_right: bool = true
 @export var rope_adjust = 2
 @export var mouse_dir = get_global_mouse_position() - global_position
 #@onready var crate: RigidBody2D = $crate
@@ -37,20 +41,9 @@ func _physics_process(delta: float) -> void:
 	
 	fanfacing(get_global_mouse_position().x)
 	move_and_slide()
-	#pickup()
+	pickup()
 	
 
-func _unhandled_input(event: InputEvent) -> void:
-	lsprite.position.y = rope_length
-	rsprite.position.y = rope_length
-	if event.is_action_pressed("draw" ) and rope_length < 250:
-		rope_length += rope_adjust
-		#marker_2d.position.y += rope_adjust 
-		crate.draw_hook(rope_adjust)
-	if event.is_action_pressed("pull") and rope_length > -30:
-		rope_length -= rope_adjust
-		#marker_2d.position.y -= rope_adjust 
-		crate.pull_hook(rope_adjust)
 
 func _process(delta: float) -> void: 
 	var target_offset := (mouse_dir * 0.25).limit_length(1000.0) + Vector2(0,170)
@@ -66,8 +59,9 @@ func fanfacing(mouse_x: float) -> void:
 	if mouse_x > global_position.x and not is_facing_right:
 		is_facing_right = true
 		fan_face.clear_queue()
-		fan_face.play("fanb_reset", 0.1)
 		fan_face.queue("fan_f")
+		fan_face.queue("fan_f")
+		fan_face.play("fanb_reset", 0.1)
 	elif mouse_x < global_position.x and is_facing_right:
 		is_facing_right = false
 		fan_face.clear_queue()
@@ -75,12 +69,33 @@ func fanfacing(mouse_x: float) -> void:
 		fan_face.queue("fans_b")
 	
 
-#func pickup():
-	#if in_range and Input.is_action_just_pressed("ui_accept"):
-		#target_obj.reparent(hook)
-		#target_obj.position = hook.position
+func pickup():
+	if in_range and Input.is_action_just_pressed("ui_accept"):
+		target_obj.reparent(self)
+		var body_nodel = target_obj.get_node("StaticBody2D")
+		var body_noder = target_obj.get_node("StaticBody2D2")
+		target_obj.picked()
+		h_c.node_b = body_nodel.get_path()
+		h_c2.node_b = body_noder.get_path()
+		target_obj.global_position = picker.global_position
+		state = d_states.CARRY
 		#hooker.node_b = "crate"
-		#print(target_obj)
+		print("picked")
+		
+func _unhandled_input(event: InputEvent) -> void:
+	#lsprite.position.y = rope_length
+	#rsprite.position.y = rope_length
+	if event.is_action_pressed("draw" ) and rope_length < 250:
+		rope_length += rope_adjust
+		#marker_2d.position.y += rope_adjust 
+		if target_obj != null:
+			target_obj.draw_hook(rope_adjust)
+	if event.is_action_pressed("pull") and rope_length > -30:
+		rope_length -= rope_adjust
+		#marker_2d.position.y -= rope_adjust
+		if target_obj != null:
+			target_obj.pull_hook(rope_adjust)
+	pass
 
 
 
@@ -92,6 +107,19 @@ func fanfacing(mouse_x: float) -> void:
 #
 #
 #func _on_hook_body_exited(body: Node) -> void:
+	#in_range = false
+	#target_obj = null
+	#print(target_obj)
+
+
+func _on_picker_body_entered(body: Node2D) -> void:
+	if state == d_states.SCOUT:
+		in_range = true
+		target_obj = body
+		print(target_obj)
+
+
+#func _on_picker_body_exited(body: Node2D) -> void:
 	#in_range = false
 	#target_obj = null
 	#print(target_obj)

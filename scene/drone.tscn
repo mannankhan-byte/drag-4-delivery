@@ -5,7 +5,6 @@
 [ext_resource type="Texture2D" uid="uid://bipsxx2nvp6hp" path="res://drone/w_drone_fan.png" id="3_ng37v"]
 [ext_resource type="Script" uid="uid://cvitsuyn4r3tg" path="res://script/line_2d.gd" id="5_stha5"]
 [ext_resource type="Texture2D" uid="uid://bkgba0epmcne1" path="res://drone/chain.png" id="6_1yirn"]
-[ext_resource type="PackedScene" uid="uid://dhgbqxeyn3xil" path="res://scene/crate.tscn" id="7_g7y2f"]
 [ext_resource type="Texture2D" uid="uid://qua4avfle8e4" path="res://drone/hook.png" id="7_ng37v"]
 
 [sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_1vivr"]
@@ -136,18 +135,12 @@ _data = {
 &"fans_b": SubResource("Animation_ng37v")
 }
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_1vivr"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_stha5"]
 atlas = ExtResource("6_1yirn")
-region = Rect2(0, 0, 9.203694, 8)
+region = Rect2(0, 0, 9.175299, 8)
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_1vivr"]
-radius = 3.0
-
-[sub_resource type="CircleShape2D" id="CircleShape2D_g7y2f"]
-radius = 4.0
-
-[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_8vrlf"]
-size = Vector2(2, 2)
+[sub_resource type="CircleShape2D" id="CircleShape2D_1yirn"]
+radius = 3.5
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_g7y2f"]
 atlas = ExtResource("2_ng37v")
@@ -172,10 +165,14 @@ height = 32.0
 radius = 4.0
 height = 32.0
 
+[sub_resource type="CircleShape2D" id="CircleShape2D_8vrlf"]
+radius = 2.0
+
 [node name="drone" type="CharacterBody2D" unique_id=308056173 node_paths=PackedStringArray("crate")]
 collision_mask = 26
 script = ExtResource("1_puw62")
-crate = NodePath("crate")
+state = 0
+crate = NodePath("")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=842400060]
 position = Vector2(0, -31)
@@ -206,7 +203,7 @@ width_curve = SubResource("Curve_1yirn")
 default_color = Color(0.21459827, 0.10759131, 3.6098065e-08, 1)
 script = ExtResource("5_stha5")
 object_a = NodePath("../chains/Hook")
-object_b = NodePath("../attachL/lsprite")
+object_b = NodePath("")
 
 [node name="Line2D2" type="Line2D" parent="." unique_id=1798590676 node_paths=PackedStringArray("object_a", "object_b")]
 points = PackedVector2Array(44, 5, 72, 9)
@@ -215,7 +212,7 @@ width_curve = SubResource("Curve_1yirn")
 default_color = Color(0.21459827, 0.10759131, 3.6098065e-08, 1)
 script = ExtResource("5_stha5")
 object_a = NodePath("../chains/Hook")
-object_b = NodePath("../attachR/rsprite")
+object_b = NodePath("")
 
 [node name="FanFace" type="AnimationPlayer" parent="." unique_id=756094259]
 libraries/ = SubResource("AnimationLibrary_ng37v")
@@ -223,52 +220,47 @@ speed_scale = 8.0
 
 [node name="chains" type="Node2D" parent="." unique_id=1835050175]
 
-[node name="chain" type="RigidBody2D" parent="chains" unique_id=821895325]
-position = Vector2(0, 10)
+[node name="chain1" type="RigidBody2D" parent="chains" unique_id=1221121951]
+position = Vector2(0, 8)
 collision_layer = 2048
 collision_mask = 0
+contact_monitor = true
+max_contacts_reported = 4
 
-[node name="Sprite2D" type="Sprite2D" parent="chains/chain" unique_id=1619420402]
-texture = SubResource("AtlasTexture_1vivr")
+[node name="Sprite2D" type="Sprite2D" parent="chains/chain1" unique_id=1236446127]
+texture = SubResource("AtlasTexture_stha5")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="chains/chain" unique_id=1858454782]
-shape = SubResource("CircleShape2D_1vivr")
+[node name="CollisionShape2D" type="CollisionShape2D" parent="chains/chain1" unique_id=275574654]
+shape = SubResource("CircleShape2D_1yirn")
 
-[node name="chain2" type="RigidBody2D" parent="chains" unique_id=260404548]
-position = Vector2(0, 18)
+[node name="chain2" type="RigidBody2D" parent="chains" unique_id=1745237187]
+position = Vector2(0, 16)
 collision_layer = 2048
 collision_mask = 0
+contact_monitor = true
+max_contacts_reported = 4
 
-[node name="Sprite2D" type="Sprite2D" parent="chains/chain2" unique_id=633872014]
-texture = SubResource("AtlasTexture_1vivr")
+[node name="Sprite2D" type="Sprite2D" parent="chains/chain2" unique_id=1951949064]
+texture = SubResource("AtlasTexture_stha5")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="chains/chain2" unique_id=355491565]
-shape = SubResource("CircleShape2D_1vivr")
+[node name="CollisionShape2D" type="CollisionShape2D" parent="chains/chain2" unique_id=1498342428]
+shape = SubResource("CircleShape2D_1yirn")
 
-[node name="chain3" type="RigidBody2D" parent="chains" unique_id=1755068470]
-position = Vector2(0, 26)
+[node name="chain3" type="RigidBody2D" parent="chains" unique_id=1334229192]
+position = Vector2(0, 24)
 collision_layer = 2048
 collision_mask = 0
+contact_monitor = true
+max_contacts_reported = 4
 
-[node name="Sprite2D" type="Sprite2D" parent="chains/chain3" unique_id=441046392]
-texture = SubResource("AtlasTexture_1vivr")
+[node name="Sprite2D" type="Sprite2D" parent="chains/chain3" unique_id=619266840]
+texture = SubResource("AtlasTexture_stha5")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="chains/chain3" unique_id=418189346]
-shape = SubResource("CircleShape2D_1vivr")
-
-[node name="chain4" type="RigidBody2D" parent="chains" unique_id=71184941]
-position = Vector2(0, 34)
-collision_layer = 2048
-collision_mask = 0
-
-[node name="Sprite2D" type="Sprite2D" parent="chains/chain4" unique_id=648939260]
-texture = SubResource("AtlasTexture_1vivr")
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="chains/chain4" unique_id=1572802660]
-shape = SubResource("CircleShape2D_1vivr")
+[node name="CollisionShape2D" type="CollisionShape2D" parent="chains/chain3" unique_id=188231946]
+shape = SubResource("CircleShape2D_1yirn")
 
 [node name="Hook" type="RigidBody2D" parent="chains" unique_id=1915925495]
-position = Vector2(1, 42)
+position = Vector2(0, 32)
 collision_layer = 2048
 collision_mask = 0
 contact_monitor = true
@@ -278,56 +270,38 @@ max_contacts_reported = 4
 texture = ExtResource("7_ng37v")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="chains/Hook" unique_id=205498816]
-shape = SubResource("CircleShape2D_g7y2f")
+shape = SubResource("CircleShape2D_1yirn")
 
 [node name="joints" type="Node2D" parent="." unique_id=1702716360]
 
-[node name="cp_1" type="PinJoint2D" parent="joints" unique_id=1364283895]
-position = Vector2(0, 5)
+[node name="c1_2" type="PinJoint2D" parent="joints" unique_id=455700268]
 node_a = NodePath("../..")
-node_b = NodePath("../../chains/chain")
+node_b = NodePath("../../chains/chain1")
 
-[node name="c1_2" type="PinJoint2D" parent="joints" unique_id=931413177]
-position = Vector2(0, 9)
-node_a = NodePath("../../chains/chain")
+[node name="c2_3" type="PinJoint2D" parent="joints" unique_id=63419289]
+position = Vector2(0, 8)
+node_a = NodePath("../../chains/chain1")
 node_b = NodePath("../../chains/chain2")
 
-[node name="c2_3" type="PinJoint2D" parent="joints" unique_id=46780208]
-position = Vector2(0, 17)
+[node name="c3_4" type="PinJoint2D" parent="joints" unique_id=1755417674]
+position = Vector2(0, 16)
 node_a = NodePath("../../chains/chain2")
 node_b = NodePath("../../chains/chain3")
 
-[node name="c3_4" type="PinJoint2D" parent="joints" unique_id=1144052851]
-position = Vector2(0, 25)
+[node name="c4_h" type="PinJoint2D" parent="joints" unique_id=1144052851]
+position = Vector2(0, 24)
 node_a = NodePath("../../chains/chain3")
-node_b = NodePath("../../chains/chain4")
-
-[node name="c4_h" type="PinJoint2D" parent="joints" unique_id=24631122]
-position = Vector2(0, 34)
-node_a = NodePath("../../chains/chain4")
 node_b = NodePath("../../chains/Hook")
 
-[node name="Lattacher" type="PinJoint2D" parent="joints" unique_id=1807363072]
-position = Vector2(1, 42)
+[node name="h_c" type="PinJoint2D" parent="joints" unique_id=1994126243]
+position = Vector2(0, 37)
 node_a = NodePath("../../chains/Hook")
-node_b = NodePath("../../attachL")
 softness = 16.0
 
-[node name="Rattacher" type="PinJoint2D" parent="joints" unique_id=1030468518]
-position = Vector2(0, 34)
+[node name="h_c2" type="PinJoint2D" parent="joints" unique_id=347810514]
+position = Vector2(0, 37)
 node_a = NodePath("../../chains/Hook")
-node_b = NodePath("../../attachR")
 softness = 16.0
-
-[node name="Ljoint" type="PinJoint2D" parent="joints" unique_id=899031146]
-position = Vector2(-19, 47)
-node_a = NodePath("../../attachL")
-node_b = NodePath("../../crate")
-
-[node name="Rjoint" type="PinJoint2D" parent="joints" unique_id=1613234047]
-position = Vector2(19, 47)
-node_a = NodePath("../../attachR")
-node_b = NodePath("../../crate")
 
 [node name="m_line" type="Line2D" parent="." unique_id=2057223027]
 points = PackedVector2Array(-51, -12, -77, -13)
@@ -335,21 +309,6 @@ width = 2.585
 default_color = Color(0, 1, 0, 1)
 begin_cap_mode = 2
 end_cap_mode = 2
-
-[node name="crate" parent="." unique_id=1343767321 instance=ExtResource("7_g7y2f")]
-position = Vector2(0, 64)
-
-[node name="attachR" type="RigidBody2D" parent="." unique_id=1178911675]
-position = Vector2(19, 47)
-
-[node name="rsprite" type="Sprite2D" parent="attachR" unique_id=792091701]
-texture = SubResource("PlaceholderTexture2D_8vrlf")
-
-[node name="attachL" type="RigidBody2D" parent="." unique_id=1647835898]
-position = Vector2(-19, 47)
-
-[node name="lsprite" type="Sprite2D" parent="attachL" unique_id=1253299103]
-texture = SubResource("PlaceholderTexture2D_8vrlf")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=2122484165]
 position = Vector2(0, -4)
@@ -383,6 +342,22 @@ texture = ExtResource("3_ng37v")
 shape = SubResource("CapsuleShape2D_ng37v")
 disabled = true
 
+[node name="picker" type="Area2D" parent="." unique_id=284499341]
+position = Vector2(0, 46)
+collision_mask = 16
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="picker" unique_id=1019741129]
+position = Vector2(0, -8)
+shape = SubResource("CircleShape2D_8vrlf")
+
 [connection signal="body_entered" from="hurtbox" to="." method="_on_area_2d_body_entered"]
+[connection signal="body_entered" from="chains/chain1" to="." method="_on_hook_body_entered"]
+[connection signal="body_exited" from="chains/chain1" to="." method="_on_hook_body_exited"]
+[connection signal="body_entered" from="chains/chain2" to="." method="_on_hook_body_entered"]
+[connection signal="body_exited" from="chains/chain2" to="." method="_on_hook_body_exited"]
+[connection signal="body_entered" from="chains/chain3" to="." method="_on_hook_body_entered"]
+[connection signal="body_exited" from="chains/chain3" to="." method="_on_hook_body_exited"]
 [connection signal="body_entered" from="chains/Hook" to="." method="_on_hook_body_entered"]
 [connection signal="body_exited" from="chains/Hook" to="." method="_on_hook_body_exited"]
+[connection signal="body_entered" from="picker" to="." method="_on_picker_body_entered"]
+[connection signal="body_exited" from="picker" to="." method="_on_picker_body_exited"]

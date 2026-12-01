@@ -1,7 +1,7 @@
 extends Line2D
 
 @export var object_a: Node2D
-@export var object_b: Node2D
+@export var object_b: Node2D 
 
 func _process(_delta: float) -> void:
 	if object_a and object_b:
