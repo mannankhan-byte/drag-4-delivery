@@ -20,3 +20,12 @@ texture = ExtResource("2_5i0up")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=902148080]
 shape = SubResource("RectangleShape2D_1vivr")
+
+[node name="AttachL" type="Marker2D" parent="." unique_id=1900100001]
+position = Vector2(-18, -17)
+
+[node name="AttachR" type="Marker2D" parent="." unique_id=1900100002]
+position = Vector2(18, -17)
+
+[node name="HookPoint" type="Marker2D" parent="." unique_id=1900100003]
+position = Vector2(0, -22)

@@ -1,18 +1,18 @@
 extends RigidBody2D
 class_name carryable
 
-enum states{
+enum states {
 	HELD,
 	FREE
 }
 
-var current_state: states
+var current_state: states = states.FREE
 
-# Called when the node enters the scene tree for the first time.
-func _ready() -> void:
-	pass # Replace with function body.
+func is_picked(_hook_node: Node2D = null) -> void:
+	current_state = states.HELD
 
+func is_dropped() -> void:
+	current_state = states.FREE
 
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	pass
+func get_hook_offset() -> Vector2:
+	return Vector2(0, -20)

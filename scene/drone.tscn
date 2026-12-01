@@ -5,7 +5,6 @@
 [ext_resource type="Texture2D" uid="uid://bipsxx2nvp6hp" path="res://drone/w_drone_fan.png" id="3_ng37v"]
 [ext_resource type="Script" uid="uid://cvitsuyn4r3tg" path="res://script/line_2d.gd" id="5_stha5"]
 [ext_resource type="Texture2D" uid="uid://bkgba0epmcne1" path="res://drone/chain.png" id="6_1yirn"]
-[ext_resource type="PackedScene" uid="uid://dhgbqxeyn3xil" path="res://scene/crate.tscn" id="7_g7y2f"]
 [ext_resource type="Texture2D" uid="uid://qua4avfle8e4" path="res://drone/hook.png" id="7_ng37v"]
 
 [sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_1vivr"]
@@ -146,8 +145,8 @@ radius = 3.0
 [sub_resource type="CircleShape2D" id="CircleShape2D_g7y2f"]
 radius = 4.0
 
-[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_8vrlf"]
-size = Vector2(2, 2)
+[sub_resource type="CircleShape2D" id="CircleShape2D_pickup"]
+radius = 18.0
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_g7y2f"]
 atlas = ExtResource("2_ng37v")
@@ -172,10 +171,9 @@ height = 32.0
 radius = 4.0
 height = 32.0
 
-[node name="drone" type="CharacterBody2D" unique_id=308056173 node_paths=PackedStringArray("crate")]
+[node name="drone" type="CharacterBody2D" unique_id=308056173]
 collision_mask = 26
 script = ExtResource("1_puw62")
-crate = NodePath("crate")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=842400060]
 position = Vector2(0, -31)
@@ -199,23 +197,23 @@ position = Vector2(0, -2)
 shape = SubResource("RectangleShape2D_bneum")
 debug_color = Color(0.9892064, 0, 0.2985487, 0.41960785)
 
-[node name="Line2D" type="Line2D" parent="." unique_id=1760690315 node_paths=PackedStringArray("object_a", "object_b")]
+[node name="Line2D" type="Line2D" parent="." unique_id=1760690315 node_paths=PackedStringArray("object_a")]
+visible = false
 points = PackedVector2Array(44, 5, 72, 9)
 width = 1.935
 width_curve = SubResource("Curve_1yirn")
 default_color = Color(0.21459827, 0.10759131, 3.6098065e-08, 1)
 script = ExtResource("5_stha5")
 object_a = NodePath("../chains/Hook")
-object_b = NodePath("../attachL/lsprite")
 
-[node name="Line2D2" type="Line2D" parent="." unique_id=1798590676 node_paths=PackedStringArray("object_a", "object_b")]
+[node name="Line2D2" type="Line2D" parent="." unique_id=1798590676 node_paths=PackedStringArray("object_a")]
+visible = false
 points = PackedVector2Array(44, 5, 72, 9)
 width = 1.935
 width_curve = SubResource("Curve_1yirn")
 default_color = Color(0.21459827, 0.10759131, 3.6098065e-08, 1)
 script = ExtResource("5_stha5")
 object_a = NodePath("../chains/Hook")
-object_b = NodePath("../attachR/rsprite")
 
 [node name="FanFace" type="AnimationPlayer" parent="." unique_id=756094259]
 libraries/ = SubResource("AnimationLibrary_ng37v")
@@ -268,7 +266,7 @@ texture = SubResource("AtlasTexture_1vivr")
 shape = SubResource("CircleShape2D_1vivr")
 
 [node name="Hook" type="RigidBody2D" parent="chains" unique_id=1915925495]
-position = Vector2(1, 42)
+position = Vector2(0, 42)
 collision_layer = 2048
 collision_mask = 0
 contact_monitor = true
@@ -279,6 +277,16 @@ texture = ExtResource("7_ng37v")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="chains/Hook" unique_id=205498816]
 shape = SubResource("CircleShape2D_g7y2f")
+
+[node name="HookJoint" type="PinJoint2D" parent="chains/Hook" unique_id=1900200001]
+node_a = NodePath("..")
+
+[node name="PickupArea" type="Area2D" parent="chains/Hook" unique_id=1900200002]
+collision_layer = 0
+collision_mask = 48
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="chains/Hook/PickupArea" unique_id=1900200003]
+shape = SubResource("CircleShape2D_pickup")
 
 [node name="joints" type="Node2D" parent="." unique_id=1702716360]
 
@@ -307,49 +315,12 @@ position = Vector2(0, 34)
 node_a = NodePath("../../chains/chain4")
 node_b = NodePath("../../chains/Hook")
 
-[node name="Lattacher" type="PinJoint2D" parent="joints" unique_id=1807363072]
-position = Vector2(1, 42)
-node_a = NodePath("../../chains/Hook")
-node_b = NodePath("../../attachL")
-softness = 16.0
-
-[node name="Rattacher" type="PinJoint2D" parent="joints" unique_id=1030468518]
-position = Vector2(0, 34)
-node_a = NodePath("../../chains/Hook")
-node_b = NodePath("../../attachR")
-softness = 16.0
-
-[node name="Ljoint" type="PinJoint2D" parent="joints" unique_id=899031146]
-position = Vector2(-19, 47)
-node_a = NodePath("../../attachL")
-node_b = NodePath("../../crate")
-
-[node name="Rjoint" type="PinJoint2D" parent="joints" unique_id=1613234047]
-position = Vector2(19, 47)
-node_a = NodePath("../../attachR")
-node_b = NodePath("../../crate")
-
 [node name="m_line" type="Line2D" parent="." unique_id=2057223027]
 points = PackedVector2Array(-51, -12, -77, -13)
 width = 2.585
 default_color = Color(0, 1, 0, 1)
 begin_cap_mode = 2
 end_cap_mode = 2
-
-[node name="crate" parent="." unique_id=1343767321 instance=ExtResource("7_g7y2f")]
-position = Vector2(0, 64)
-
-[node name="attachR" type="RigidBody2D" parent="." unique_id=1178911675]
-position = Vector2(19, 47)
-
-[node name="rsprite" type="Sprite2D" parent="attachR" unique_id=792091701]
-texture = SubResource("PlaceholderTexture2D_8vrlf")
-
-[node name="attachL" type="RigidBody2D" parent="." unique_id=1647835898]
-position = Vector2(-19, 47)
-
-[node name="lsprite" type="Sprite2D" parent="attachL" unique_id=1253299103]
-texture = SubResource("PlaceholderTexture2D_8vrlf")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=2122484165]
 position = Vector2(0, -4)
@@ -384,5 +355,5 @@ shape = SubResource("CapsuleShape2D_ng37v")
 disabled = true
 
 [connection signal="body_entered" from="hurtbox" to="." method="_on_area_2d_body_entered"]
-[connection signal="body_entered" from="chains/Hook" to="." method="_on_hook_body_entered"]
-[connection signal="body_exited" from="chains/Hook" to="." method="_on_hook_body_exited"]
+[connection signal="body_entered" from="chains/Hook/PickupArea" to="." method="_on_hook_body_entered"]
+[connection signal="body_exited" from="chains/Hook/PickupArea" to="." method="_on_hook_body_exited"]
