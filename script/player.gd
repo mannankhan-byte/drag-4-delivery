@@ -4,9 +4,6 @@ enum d_states {
 	SCOUT,
 	CARRY,
 }
-
-const SPEED = 300.0
-const JUMP_VELOCITY = -400.0
 @export var state :d_states = d_states.CARRY
 @export var crate: carryable
 @onready var fan_1: CharacterBody2D = $fan1
