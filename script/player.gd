@@ -71,7 +71,8 @@ func pickup():
 func dropobj():
 	if target_obj != null and state == d_states.CARRY:
 		if Input.is_action_just_pressed("drops"):
-			h_c.node_b = NodePath("") 
+			h_c.node_b = NodePath("")
+			target_obj.droped()
 			target_obj.reparent(get_tree().current_scene)#reparents to world
 			state = d_states.SCOUT
 			rope_l.clear_points()
@@ -116,11 +117,11 @@ func _on_hook_body_entered(body: Node) -> void:
 	if state == d_states.SCOUT:
 		in_range = true
 		target_obj = body
-		print(target_obj)
+		print("inRange")
 
 
 func _on_hook_body_exited(body: Node) -> void:
 	if state == d_states.SCOUT:
 		in_range = false
 		target_obj = null
-		print(target_obj)
+		print("!Range")

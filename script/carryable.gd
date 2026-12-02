@@ -1,5 +1,5 @@
 extends RigidBody2D
-class_name carryable
+class_name Carryable
 
 enum states{
 	HELD,
