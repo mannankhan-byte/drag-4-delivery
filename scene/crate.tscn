@@ -22,7 +22,10 @@ texture = ExtResource("2_5i0up")
 shape = SubResource("RectangleShape2D_1vivr")
 
 [node name="markL" type="Marker2D" parent="." unique_id=2066494844]
-position = Vector2(-17, -17)
+position = Vector2(-16, -16)
+
+[node name="anchor" type="Marker2D" parent="." unique_id=1156460995]
+position = Vector2(0, -18)
 
 [node name="markR" type="Marker2D" parent="." unique_id=789778407]
-position = Vector2(17, -17)
+position = Vector2(16, -16)

@@ -14,10 +14,6 @@ size = Vector2(32, 12)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_bneum"]
 size = Vector2(32, 12)
 
-[sub_resource type="Curve" id="Curve_1yirn"]
-_data = [Vector2(0.20318723, 0.46280992), 0.0, 0.0, 0, 0]
-point_count = 1
-
 [sub_resource type="Animation" id="Animation_1yirn"]
 resource_name = "fan_f"
 tracks/0/type = "value"
@@ -141,6 +137,9 @@ region = Rect2(0, 0, 9.175299, 8)
 [sub_resource type="CircleShape2D" id="CircleShape2D_1yirn"]
 radius = 3.5
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5i0up"]
+size = Vector2(8, 8)
+
 [sub_resource type="AtlasTexture" id="AtlasTexture_g7y2f"]
 atlas = ExtResource("2_ng37v")
 region = Rect2(0, 16, 46, 16)
@@ -163,9 +162,6 @@ height = 32.0
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_ng37v"]
 radius = 4.0
 height = 32.0
-
-[sub_resource type="CircleShape2D" id="CircleShape2D_8vrlf"]
-radius = 2.0
 
 [node name="drone" type="CharacterBody2D" unique_id=308056173]
 collision_mask = 26
@@ -194,16 +190,14 @@ position = Vector2(0, -2)
 shape = SubResource("RectangleShape2D_bneum")
 debug_color = Color(0.9892064, 0, 0.2985487, 0.41960785)
 
-[node name="Line2D" type="Line2D" parent="." unique_id=1760690315]
-points = PackedVector2Array(44, 5, 72, 9)
+[node name="ropeL" type="Line2D" parent="." unique_id=1760690315]
+position = Vector2(0, -2)
+points = PackedVector2Array(47, 5)
 width = 1.935
-width_curve = SubResource("Curve_1yirn")
 default_color = Color(0.21459827, 0.10759131, 3.6098065e-08, 1)
 
-[node name="Line2D2" type="Line2D" parent="." unique_id=1798590676]
-points = PackedVector2Array(44, 5, 72, 9)
+[node name="ropeR" type="Line2D" parent="." unique_id=1798590676]
 width = 1.935
-width_curve = SubResource("Curve_1yirn")
 default_color = Color(0.21459827, 0.10759131, 3.6098065e-08, 1)
 
 [node name="FanFace" type="AnimationPlayer" parent="." unique_id=756094259]
@@ -254,15 +248,16 @@ shape = SubResource("CircleShape2D_1yirn")
 [node name="Hook" type="RigidBody2D" parent="chains" unique_id=1915925495]
 position = Vector2(0, 32)
 collision_layer = 2048
-collision_mask = 0
+collision_mask = 16
 contact_monitor = true
 max_contacts_reported = 4
+angular_damp = 100.0
 
 [node name="Sprite2D" type="Sprite2D" parent="chains/Hook" unique_id=145005452]
 texture = ExtResource("7_ng37v")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="chains/Hook" unique_id=205498816]
-shape = SubResource("CircleShape2D_1yirn")
+shape = SubResource("RectangleShape2D_5i0up")
 
 [node name="joints" type="Node2D" parent="." unique_id=1702716360]
 
@@ -290,13 +285,7 @@ position = Vector2(0, 37)
 node_a = NodePath("../../chains/Hook")
 softness = 16.0
 
-[node name="h_c2" type="PinJoint2D" parent="joints" unique_id=347810514]
-position = Vector2(0, 37)
-node_a = NodePath("../../chains/Hook")
-softness = 16.0
-
 [node name="m_line" type="Line2D" parent="." unique_id=2057223027]
-points = PackedVector2Array(-51, -12, -77, -13)
 width = 2.585
 default_color = Color(0, 1, 0, 1)
 begin_cap_mode = 2
@@ -334,22 +323,6 @@ texture = ExtResource("3_ng37v")
 shape = SubResource("CapsuleShape2D_ng37v")
 disabled = true
 
-[node name="picker" type="Area2D" parent="." unique_id=284499341]
-position = Vector2(0, 46)
-collision_mask = 16
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="picker" unique_id=1019741129]
-position = Vector2(0, -8)
-shape = SubResource("CircleShape2D_8vrlf")
-
 [connection signal="body_entered" from="hurtbox" to="." method="_on_area_2d_body_entered"]
-[connection signal="body_entered" from="chains/chain1" to="." method="_on_hook_body_entered"]
-[connection signal="body_exited" from="chains/chain1" to="." method="_on_hook_body_exited"]
-[connection signal="body_entered" from="chains/chain2" to="." method="_on_hook_body_entered"]
-[connection signal="body_exited" from="chains/chain2" to="." method="_on_hook_body_exited"]
-[connection signal="body_entered" from="chains/chain3" to="." method="_on_hook_body_entered"]
-[connection signal="body_exited" from="chains/chain3" to="." method="_on_hook_body_exited"]
 [connection signal="body_entered" from="chains/Hook" to="." method="_on_hook_body_entered"]
 [connection signal="body_exited" from="chains/Hook" to="." method="_on_hook_body_exited"]
-[connection signal="body_entered" from="picker" to="." method="_on_picker_body_entered"]
-[connection signal="body_exited" from="picker" to="." method="_on_picker_body_exited"]
