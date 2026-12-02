@@ -3,7 +3,6 @@
 [ext_resource type="Script" uid="uid://dw77uq72qblfs" path="res://script/player.gd" id="1_puw62"]
 [ext_resource type="Texture2D" uid="uid://b1rhi00gmvyjd" path="res://drone/w_drone.png" id="2_ng37v"]
 [ext_resource type="Texture2D" uid="uid://bipsxx2nvp6hp" path="res://drone/w_drone_fan.png" id="3_ng37v"]
-[ext_resource type="Script" uid="uid://cvitsuyn4r3tg" path="res://script/line_2d.gd" id="5_stha5"]
 [ext_resource type="Texture2D" uid="uid://bkgba0epmcne1" path="res://drone/chain.png" id="6_1yirn"]
 [ext_resource type="Texture2D" uid="uid://qua4avfle8e4" path="res://drone/hook.png" id="7_ng37v"]
 
@@ -168,11 +167,10 @@ height = 32.0
 [sub_resource type="CircleShape2D" id="CircleShape2D_8vrlf"]
 radius = 2.0
 
-[node name="drone" type="CharacterBody2D" unique_id=308056173 node_paths=PackedStringArray("crate")]
+[node name="drone" type="CharacterBody2D" unique_id=308056173]
 collision_mask = 26
 script = ExtResource("1_puw62")
 state = 0
-crate = NodePath("")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=842400060]
 position = Vector2(0, -31)
@@ -196,23 +194,17 @@ position = Vector2(0, -2)
 shape = SubResource("RectangleShape2D_bneum")
 debug_color = Color(0.9892064, 0, 0.2985487, 0.41960785)
 
-[node name="Line2D" type="Line2D" parent="." unique_id=1760690315 node_paths=PackedStringArray("object_a", "object_b")]
+[node name="Line2D" type="Line2D" parent="." unique_id=1760690315]
 points = PackedVector2Array(44, 5, 72, 9)
 width = 1.935
 width_curve = SubResource("Curve_1yirn")
 default_color = Color(0.21459827, 0.10759131, 3.6098065e-08, 1)
-script = ExtResource("5_stha5")
-object_a = NodePath("../chains/Hook")
-object_b = NodePath("")
 
-[node name="Line2D2" type="Line2D" parent="." unique_id=1798590676 node_paths=PackedStringArray("object_a", "object_b")]
+[node name="Line2D2" type="Line2D" parent="." unique_id=1798590676]
 points = PackedVector2Array(44, 5, 72, 9)
 width = 1.935
 width_curve = SubResource("Curve_1yirn")
 default_color = Color(0.21459827, 0.10759131, 3.6098065e-08, 1)
-script = ExtResource("5_stha5")
-object_a = NodePath("../chains/Hook")
-object_b = NodePath("")
 
 [node name="FanFace" type="AnimationPlayer" parent="." unique_id=756094259]
 libraries/ = SubResource("AnimationLibrary_ng37v")

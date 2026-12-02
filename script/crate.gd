@@ -21,9 +21,7 @@ func draw_hook(offset):
 	sprite.position.y += offset
 	collision.position.y += offset
 
-func picked():
-	#freeze = true
-	pass
+
 
 
 

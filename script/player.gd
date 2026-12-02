@@ -22,6 +22,8 @@ enum d_states {
 @onready var h_c: PinJoint2D = $joints/h_c
 @onready var h_c2: PinJoint2D = $joints/h_c2
 @onready var picker: Area2D = $picker
+@onready var line_2d: Line2D = $Line2D
+@onready var line_2d_2: Line2D = $Line2D2
 
 
 var in_range = false
@@ -46,6 +48,7 @@ func _physics_process(delta: float) -> void:
 
 
 func _process(delta: float) -> void: 
+	ropes()
 	var target_offset := (mouse_dir * 0.25).limit_length(1000.0) + Vector2(0,170)
 	camera_2d.offset = camera_2d.offset.lerp(target_offset, 8.0 * delta)
 	#spriteLA.position.y = rope_length
@@ -72,11 +75,11 @@ func fanfacing(mouse_x: float) -> void:
 func pickup():
 	if in_range and Input.is_action_just_pressed("ui_accept"):
 		target_obj.reparent(self)
-		var body_nodel = target_obj.get_node("StaticBody2D")
-		var body_noder = target_obj.get_node("StaticBody2D2")
+		#var body_nodel = target_obj.get_node("StaticBody2D")
+		#var body_noder = target_obj.get_node("StaticBody2D2")
 		target_obj.picked()
-		h_c.node_b = body_nodel.get_path()
-		h_c2.node_b = body_noder.get_path()
+		h_c.node_b = target_obj.get_path()
+		#h_c2.node_b = body_noder.get_path()
 		target_obj.global_position = picker.global_position
 		state = d_states.CARRY
 		#hooker.node_b = "crate"
@@ -97,6 +100,24 @@ func _unhandled_input(event: InputEvent) -> void:
 			target_obj.pull_hook(rope_adjust)
 	pass
 
+func ropes():
+	if target_obj != null and state == d_states.CARRY:
+		var body_nodel = target_obj.get_node("markL")
+		var body_noder = target_obj.get_node("markR")
+		#var body_noder = target_obj.get_node("StaticBody2D2")
+		var object_a: Node2D = hook
+		var object_l: Node2D = body_nodel
+		var object_r: Node2D = body_noder
+		if object_a and object_r and object_l:
+			# Convert global positions to local coordinates relative to the Line2D
+			line_2d.points = [
+				to_local(object_a.global_position),
+				to_local(object_l.global_position)
+			]
+			line_2d_2.points = [
+				to_local(object_a.global_position),
+				to_local(object_r.global_position)
+			]
 
 
 
@@ -119,7 +140,8 @@ func _on_picker_body_entered(body: Node2D) -> void:
 		print(target_obj)
 
 
-#func _on_picker_body_exited(body: Node2D) -> void:
-	#in_range = false
-	#target_obj = null
-	#print(target_obj)
+func _on_picker_body_exited(body: Node2D) -> void:
+	if state == d_states.SCOUT:
+		in_range = false
+		target_obj = null
+		print(target_obj)
