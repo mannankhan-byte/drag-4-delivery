@@ -1,0 +1,330 @@
+[gd_scene format=3 uid="uid://dckrkgpgbpd31"]
+
+[ext_resource type="Script" uid="uid://dw77uq72qblfs" path="res://script/player.gd" id="1_puw62"]
+[ext_resource type="Texture2D" uid="uid://b1rhi00gmvyjd" path="res://drone/w_drone.png" id="2_ng37v"]
+[ext_resource type="Texture2D" uid="uid://bipsxx2nvp6hp" path="res://drone/w_drone_fan.png" id="3_ng37v"]
+[ext_resource type="Texture2D" uid="uid://bkgba0epmcne1" path="res://drone/chain.png" id="6_1yirn"]
+[ext_resource type="Texture2D" uid="uid://qua4avfle8e4" path="res://drone/hook.png" id="7_ng37v"]
+
+[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_1vivr"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1vivr"]
+size = Vector2(32, 12)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bneum"]
+size = Vector2(32, 12)
+
+[sub_resource type="Animation" id="Animation_1yirn"]
+resource_name = "fan_f"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("fans/fan1:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, 0.6981317007977318]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("fans/fan2:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, 0.6981317007977318]
+}
+
+[sub_resource type="Animation" id="Animation_g7y2f"]
+resource_name = "fanb_reset"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("fans/fan1:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [-0.6981317007977318, 0.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("fans/fan2:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [-0.6981317007977318, 0.0]
+}
+
+[sub_resource type="Animation" id="Animation_stha5"]
+resource_name = "fanf_reset"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("fans/fan1:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.6981317007977318, 0.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("fans/fan2:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.6981317007977318, 0.0]
+}
+
+[sub_resource type="Animation" id="Animation_ng37v"]
+resource_name = "fans_b"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("fans/fan1:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, -0.6981317007977318]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("fans/fan2:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, -0.6981317007977318]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_ng37v"]
+_data = {
+&"fan_f": SubResource("Animation_1yirn"),
+&"fanb_reset": SubResource("Animation_g7y2f"),
+&"fanf_reset": SubResource("Animation_stha5"),
+&"fans_b": SubResource("Animation_ng37v")
+}
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_stha5"]
+atlas = ExtResource("6_1yirn")
+region = Rect2(0, 0, 9.175299, 8)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_1yirn"]
+radius = 3.5
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_g7y2f"]
+atlas = ExtResource("2_ng37v")
+region = Rect2(0, 16, 46, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_1vivr"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_g7y2f")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_1vivr"]
+radius = 4.0
+height = 32.0
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_ng37v"]
+radius = 4.0
+height = 32.0
+
+[node name="drone" type="CharacterBody2D" unique_id=308056173]
+collision_mask = 26
+script = ExtResource("1_puw62")
+state = 0
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=842400060]
+position = Vector2(0, -31)
+offset = Vector2(0, -10)
+zoom = Vector2(0.6, 0.6)
+
+[node name="hitbox estimate" type="Sprite2D" parent="." unique_id=1705973411]
+visible = false
+scale = Vector2(76, 31.999998)
+texture = SubResource("PlaceholderTexture2D_1vivr")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=142213221]
+position = Vector2(0, -2)
+shape = SubResource("RectangleShape2D_1vivr")
+
+[node name="hurtbox" type="Area2D" parent="." unique_id=700847373]
+collision_mask = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="hurtbox" unique_id=1104060319]
+position = Vector2(0, -2)
+shape = SubResource("RectangleShape2D_bneum")
+debug_color = Color(0.9892064, 0, 0.2985487, 0.41960785)
+
+[node name="Line2D" type="Line2D" parent="." unique_id=1760690315]
+points = PackedVector2Array(47, 5)
+width = 1.935
+default_color = Color(0.21459827, 0.10759131, 3.6098065e-08, 1)
+
+[node name="Line2D2" type="Line2D" parent="." unique_id=1798590676]
+width = 1.935
+default_color = Color(0.21459827, 0.10759131, 3.6098065e-08, 1)
+
+[node name="FanFace" type="AnimationPlayer" parent="." unique_id=756094259]
+libraries/ = SubResource("AnimationLibrary_ng37v")
+speed_scale = 8.0
+
+[node name="chains" type="Node2D" parent="." unique_id=1835050175]
+
+[node name="chain1" type="RigidBody2D" parent="chains" unique_id=1221121951]
+position = Vector2(0, 8)
+collision_layer = 2048
+collision_mask = 0
+contact_monitor = true
+max_contacts_reported = 4
+
+[node name="Sprite2D" type="Sprite2D" parent="chains/chain1" unique_id=1236446127]
+texture = SubResource("AtlasTexture_stha5")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="chains/chain1" unique_id=275574654]
+shape = SubResource("CircleShape2D_1yirn")
+
+[node name="chain2" type="RigidBody2D" parent="chains" unique_id=1745237187]
+position = Vector2(0, 16)
+collision_layer = 2048
+collision_mask = 0
+contact_monitor = true
+max_contacts_reported = 4
+
+[node name="Sprite2D" type="Sprite2D" parent="chains/chain2" unique_id=1951949064]
+texture = SubResource("AtlasTexture_stha5")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="chains/chain2" unique_id=1498342428]
+shape = SubResource("CircleShape2D_1yirn")
+
+[node name="chain3" type="RigidBody2D" parent="chains" unique_id=1334229192]
+position = Vector2(0, 24)
+collision_layer = 2048
+collision_mask = 0
+contact_monitor = true
+max_contacts_reported = 4
+
+[node name="Sprite2D" type="Sprite2D" parent="chains/chain3" unique_id=619266840]
+texture = SubResource("AtlasTexture_stha5")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="chains/chain3" unique_id=188231946]
+shape = SubResource("CircleShape2D_1yirn")
+
+[node name="Hook" type="RigidBody2D" parent="chains" unique_id=1915925495]
+position = Vector2(0, 32)
+collision_layer = 2048
+collision_mask = 16
+contact_monitor = true
+max_contacts_reported = 4
+
+[node name="Sprite2D" type="Sprite2D" parent="chains/Hook" unique_id=145005452]
+texture = ExtResource("7_ng37v")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="chains/Hook" unique_id=205498816]
+shape = SubResource("CircleShape2D_1yirn")
+
+[node name="joints" type="Node2D" parent="." unique_id=1702716360]
+
+[node name="c1_2" type="PinJoint2D" parent="joints" unique_id=455700268]
+node_a = NodePath("../..")
+node_b = NodePath("../../chains/chain1")
+
+[node name="c2_3" type="PinJoint2D" parent="joints" unique_id=63419289]
+position = Vector2(0, 8)
+node_a = NodePath("../../chains/chain1")
+node_b = NodePath("../../chains/chain2")
+
+[node name="c3_4" type="PinJoint2D" parent="joints" unique_id=1755417674]
+position = Vector2(0, 16)
+node_a = NodePath("../../chains/chain2")
+node_b = NodePath("../../chains/chain3")
+
+[node name="c4_h" type="PinJoint2D" parent="joints" unique_id=1144052851]
+position = Vector2(0, 24)
+node_a = NodePath("../../chains/chain3")
+node_b = NodePath("../../chains/Hook")
+
+[node name="h_c" type="PinJoint2D" parent="joints" unique_id=1994126243]
+position = Vector2(0, 37)
+node_a = NodePath("../../chains/Hook")
+softness = 16.0
+
+[node name="m_line" type="Line2D" parent="." unique_id=2057223027]
+points = PackedVector2Array(-51, -12, -77, -13)
+width = 2.585
+default_color = Color(0, 1, 0, 1)
+begin_cap_mode = 2
+end_cap_mode = 2
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=2122484165]
+position = Vector2(0, -4)
+sprite_frames = SubResource("SpriteFrames_1vivr")
+
+[node name="fans" type="Node2D" parent="." unique_id=1577845267]
+
+[node name="fan1" type="CharacterBody2D" parent="fans" unique_id=1527379524]
+position = Vector2(23, -2)
+collision_layer = 8
+collision_mask = 8
+
+[node name="Sprite2D" type="Sprite2D" parent="fans/fan1" unique_id=2126497815]
+rotation = 1.5707964
+texture = ExtResource("3_ng37v")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="fans/fan1" unique_id=636184124]
+shape = SubResource("CapsuleShape2D_1vivr")
+disabled = true
+
+[node name="fan2" type="CharacterBody2D" parent="fans" unique_id=1186676711]
+position = Vector2(-22, -2)
+collision_layer = 8
+collision_mask = 8
+
+[node name="Sprite2D2" type="Sprite2D" parent="fans/fan2" unique_id=1441154341]
+rotation = 1.5707964
+texture = ExtResource("3_ng37v")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="fans/fan2" unique_id=1332330982]
+shape = SubResource("CapsuleShape2D_ng37v")
+disabled = true
+
+[connection signal="body_entered" from="hurtbox" to="." method="_on_area_2d_body_entered"]
+[connection signal="body_entered" from="chains/chain1" to="." method="_on_hook_body_entered"]
+[connection signal="body_exited" from="chains/chain1" to="." method="_on_hook_body_exited"]
+[connection signal="body_entered" from="chains/chain2" to="." method="_on_hook_body_entered"]
+[connection signal="body_exited" from="chains/chain2" to="." method="_on_hook_body_exited"]
+[connection signal="body_entered" from="chains/chain3" to="." method="_on_hook_body_entered"]
+[connection signal="body_exited" from="chains/chain3" to="." method="_on_hook_body_exited"]
+[connection signal="body_entered" from="chains/Hook" to="." method="_on_hook_body_entered"]
+[connection signal="body_exited" from="chains/Hook" to="." method="_on_hook_body_exited"]
