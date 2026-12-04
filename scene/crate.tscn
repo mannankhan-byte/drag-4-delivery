@@ -4,7 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://boqk2swuddqt5" path="res://drone/Box.png" id="2_5i0up"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_1vivr"]
-size = Vector2(36, 36)
+size = Vector2(36, 35)
 
 [node name="crate" type="RigidBody2D" unique_id=1343767321]
 collision_layer = 8
@@ -16,7 +16,6 @@ script = ExtResource("1_5i0up")
 metadata/_custom_type_script = "uid://dkysghudcd1hl"
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1387625921]
-position = Vector2(3.2782555e-07, -3.2782555e-07)
 scale = Vector2(1.1, 1.1)
 texture = ExtResource("2_5i0up")
 
@@ -24,12 +23,12 @@ texture = ExtResource("2_5i0up")
 shape = SubResource("RectangleShape2D_1vivr")
 
 [node name="markL" type="Marker2D" parent="." unique_id=2066494844]
-position = Vector2(-16, -16)
+position = Vector2(-14, -15)
 
 [node name="anchor" type="Marker2D" parent="." unique_id=1156460995]
-position = Vector2(0, -18)
+position = Vector2(0, -17)
 
 [node name="markR" type="Marker2D" parent="." unique_id=789778407]
-position = Vector2(16, -16)
+position = Vector2(14, -15)
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]
