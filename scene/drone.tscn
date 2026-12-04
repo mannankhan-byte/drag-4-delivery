@@ -164,7 +164,7 @@ radius = 4.0
 height = 32.0
 
 [node name="drone" type="CharacterBody2D" unique_id=308056173]
-collision_mask = 26
+collision_mask = 28
 script = ExtResource("1_puw62")
 state = 0
 
@@ -179,14 +179,13 @@ scale = Vector2(76, 31.999998)
 texture = SubResource("PlaceholderTexture2D_1vivr")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=142213221]
-position = Vector2(0, -2)
 shape = SubResource("RectangleShape2D_1vivr")
+disabled = true
 
 [node name="hurtbox" type="Area2D" parent="." unique_id=700847373]
 collision_mask = 4
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="hurtbox" unique_id=1104060319]
-position = Vector2(0, -2)
 shape = SubResource("RectangleShape2D_bneum")
 debug_color = Color(0.9892064, 0, 0.2985487, 0.41960785)
 
@@ -205,10 +204,11 @@ libraries/ = SubResource("AnimationLibrary_ng37v")
 speed_scale = 8.0
 
 [node name="chains" type="Node2D" parent="." unique_id=1835050175]
+position = Vector2(0, 2)
 
 [node name="chain1" type="RigidBody2D" parent="chains" unique_id=1221121951]
 position = Vector2(0, 8)
-collision_layer = 2048
+collision_layer = 32
 collision_mask = 0
 contact_monitor = true
 max_contacts_reported = 4
@@ -221,7 +221,7 @@ shape = SubResource("CircleShape2D_1yirn")
 
 [node name="chain2" type="RigidBody2D" parent="chains" unique_id=1745237187]
 position = Vector2(0, 16)
-collision_layer = 2048
+collision_layer = 32
 collision_mask = 0
 contact_monitor = true
 max_contacts_reported = 4
@@ -234,7 +234,7 @@ shape = SubResource("CircleShape2D_1yirn")
 
 [node name="chain3" type="RigidBody2D" parent="chains" unique_id=1334229192]
 position = Vector2(0, 24)
-collision_layer = 2048
+collision_layer = 32
 collision_mask = 0
 contact_monitor = true
 max_contacts_reported = 4
@@ -247,10 +247,10 @@ shape = SubResource("CircleShape2D_1yirn")
 
 [node name="Hook" type="RigidBody2D" parent="chains" unique_id=1915925495]
 position = Vector2(0, 32)
-collision_layer = 2048
-collision_mask = 16
+collision_layer = 32
+collision_mask = 8
 contact_monitor = true
-max_contacts_reported = 4
+max_contacts_reported = 8
 angular_damp = 100.0
 
 [node name="Sprite2D" type="Sprite2D" parent="chains/Hook" unique_id=145005452]
@@ -260,6 +260,7 @@ texture = ExtResource("7_ng37v")
 shape = SubResource("RectangleShape2D_5i0up")
 
 [node name="joints" type="Node2D" parent="." unique_id=1702716360]
+position = Vector2(0, 2)
 
 [node name="c1_2" type="PinJoint2D" parent="joints" unique_id=455700268]
 node_a = NodePath("../..")
@@ -285,22 +286,16 @@ position = Vector2(0, 37)
 node_a = NodePath("../../chains/Hook")
 softness = 16.0
 
-[node name="m_line" type="Line2D" parent="." unique_id=2057223027]
-width = 2.585
-default_color = Color(0, 1, 0, 1)
-begin_cap_mode = 2
-end_cap_mode = 2
-
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=2122484165]
-position = Vector2(0, -4)
+position = Vector2(0, -2)
 sprite_frames = SubResource("SpriteFrames_1vivr")
 
 [node name="fans" type="Node2D" parent="." unique_id=1577845267]
 
 [node name="fan1" type="CharacterBody2D" parent="fans" unique_id=1527379524]
-position = Vector2(23, -2)
-collision_layer = 8
-collision_mask = 8
+position = Vector2(23, 0)
+collision_layer = 2
+collision_mask = 0
 
 [node name="Sprite2D" type="Sprite2D" parent="fans/fan1" unique_id=2126497815]
 rotation = 1.5707964
@@ -311,9 +306,9 @@ shape = SubResource("CapsuleShape2D_1vivr")
 disabled = true
 
 [node name="fan2" type="CharacterBody2D" parent="fans" unique_id=1186676711]
-position = Vector2(-22, -2)
-collision_layer = 8
-collision_mask = 8
+position = Vector2(-22, 1)
+collision_layer = 2
+collision_mask = 0
 
 [node name="Sprite2D2" type="Sprite2D" parent="fans/fan2" unique_id=1441154341]
 rotation = 1.5707964
@@ -322,6 +317,12 @@ texture = ExtResource("3_ng37v")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="fans/fan2" unique_id=1332330982]
 shape = SubResource("CapsuleShape2D_ng37v")
 disabled = true
+
+[node name="m_line" type="Line2D" parent="." unique_id=2057223027]
+width = 2.585
+default_color = Color(0, 1, 0, 1)
+begin_cap_mode = 2
+end_cap_mode = 2
 
 [connection signal="body_entered" from="hurtbox" to="." method="_on_area_2d_body_entered"]
 [connection signal="body_entered" from="chains/Hook" to="." method="_on_hook_body_entered"]

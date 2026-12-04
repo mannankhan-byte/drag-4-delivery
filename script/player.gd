@@ -32,7 +32,8 @@ func _physics_process(delta: float) -> void:
 	dropobj()
 
 
-func _process(delta: float) -> void: 
+func _process(delta: float) -> void:
+	
 	var target_offset := (mouse_dir * 0.25).limit_length(1000.0) + Vector2(0,170)
 	camera_2d.offset = camera_2d.offset.lerp(target_offset, 8.0 * delta)
 	m_line.points = [
@@ -70,7 +71,9 @@ func pickup():
 
 func dropobj():
 	if target_obj != null and state == d_states.CARRY:
-		if Input.is_action_just_pressed("drops"):
+		var body_node = target_obj.get_node_or_null("anchor")
+		var stretch = global_position.distance_to(body_node.global_position)
+		if Input.is_action_just_pressed("drops") or  stretch > 600:
 			h_c.node_b = NodePath("")
 			target_obj.droped()
 			target_obj.reparent(get_tree().current_scene)#reparents to world
@@ -125,3 +128,7 @@ func _on_hook_body_exited(body: Node) -> void:
 		in_range = false
 		target_obj = null
 		print("!Range")
+
+
+func _on_area_2d_body_entered(body: Killer) -> void:
+	get_tree().reload_current_scene()

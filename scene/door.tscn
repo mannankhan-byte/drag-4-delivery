@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://bn740q07bp20p"]
+
+[ext_resource type="Script" uid="uid://dkysghudcd1hl" path="res://script/carryable.gd" id="1_i7qj5"]
+[ext_resource type="Texture2D" uid="uid://bcpmxxcwi7wi4" path="res://drone/door.png" id="2_psa10"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_8vrlf"]
+size = Vector2(32, 95)
+
+[node name="Door" type="RigidBody2D" unique_id=1455389939]
+collision_layer = 8
+collision_mask = 28
+script = ExtResource("1_i7qj5")
+metadata/_custom_type_script = "uid://dkysghudcd1hl"
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=2023726382]
+texture = ExtResource("2_psa10")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1008903248]
+shape = SubResource("RectangleShape2D_8vrlf")
+
+[node name="anchor" type="Marker2D" parent="." unique_id=790192347]
+position = Vector2(0, -47)
+
+[node name="markL" type="Marker2D" parent="." unique_id=479439497]
+position = Vector2(-13, -45)
+
+[node name="markR" type="Marker2D" parent="." unique_id=1010873038]
+position = Vector2(13, -45)
